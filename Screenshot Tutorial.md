@@ -174,7 +174,7 @@ provides access to its parent (package) feature.
 The security module can be defined either as a primary Shiro realm (for both authentication and authorization) or a 
 secondary realm (for authorization only).
 
-If configured as a primary realm, then the user's must be created by the administrator.  
+If configured as a primary realm, then the users must be created by the administrator.  
 
 
 ![](https://raw.github.com/isisaddons/isis-module-security/master/images/287-new-user.png)
