@@ -7,4 +7,4 @@ You'll find most of the information you need on the main [README](https://github
 * [API and implementation](https://github.com/isisaddons/isis-module-security#api-and-implementation)
 * [Defaults role permissions and users](https://github.com/isisaddons/isis-module-security#default-roles-permissions-and-users)
 
-You'll also an [extended screenshots](../Screenshots) on this wiki.
+You'll also an [EXTENDED screenshots](../Screenshots) here on this wiki.
