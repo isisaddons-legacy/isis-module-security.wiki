@@ -1,5 +1,3 @@
-## Screenshots ##
-
 The following screenshots show an example app's usage of the module, which includes all the services and entities 
 ([users, roles, permissions](https://github.com/isisaddons/isis-module-security/tree/master/dom/src/main/java/org/isisaddons/module/security/dom) etc) 
 provided by the module itself.  This example app's [domain](https://github.com/isisaddons/isis-module-security/tree/master/fixture/src/main/java/org/isisaddons/module/security/fixture/dom) 
