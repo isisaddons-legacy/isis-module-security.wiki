@@ -169,23 +169,21 @@ provides access to its parent (package) feature.
 
 ![](https://raw.github.com/isisaddons/isis-module-security/master/images/286-package-feature.png)
 
-#### Application users ####
+#### Security Realms ####
 
-The security module can be defined either as a primary Shiro realm (for both authentication and authorization) or a 
-secondary realm (for authorization only).
+The security module provides an implementation of the Shiro realm interface, `IsisModuleSecurityRealm` - intended for both authentication and authorization.  Optionally a delegateAuthenticationRealm can be configured; if so then any `ApplicationUser`s with a _delegated_ account type will be authenticated through the delegate authentication realm.
 
-If configured as a primary realm, then the users must be created by the administrator.  
+If configured _without_ a delegate realm, then the users must be created by the administrator.    If configured _with_ a delegate realm, then the user will be created automatically if that user attempts to log on.  However, for safety their `ApplicationUser` accounts are created in a disabled state and with no roles, so the administrator is still required to update them.
 
+#### Local users ####
 
-![](https://raw.github.com/isisaddons/isis-module-security/master/images/287-new-user.png)
-
-The minimum information held for users its just the `username`; this corresponds to the name used to log in to Isis
-via Shiro.  Optionally the administrator can specify the user's initial password, role and whether the user is disabled
-(that is, their account is locked):
+To create a new local user:
 
 ![](https://raw.github.com/isisaddons/isis-module-security/master/images/287-new-user.png)
 
-#### User details ####
+The minimum information held for users its just the `username`; this corresponds to the name used to log in to Isis via Shiro.  Optionally the administrator can specify the user's initial password, role and whether the user is disabled (that is, their account is locked):
+
+![](https://raw.github.com/isisaddons/isis-module-security/master/images/287-new-user.png)
 
 Once the user is created, then additional information about that user can be captured, including their name and
 contact details.  This information is not otherwise used by the security module, but may be of use to other parts
@@ -194,7 +192,18 @@ permissions below).
  
 ![](https://raw.github.com/isisaddons/isis-module-security/master/images/289-user-details.png)
 
-A user can maintain their own details, but may not alter other users' details.  An administrator can alter all details,
+
+#### Delegated users ####
+
+To create a new delegated user:
+
+![](https://raw.github.com/isisaddons/isis-module-security/master/images/290-new-user-delegate.png)
+
+The user details are very similar, only the password property and associated actions are suppressed:
+
+![](https://raw.github.com/isisaddons/isis-module-security/master/images/291-user-delegate-details.png)
+
+For both local and delegate accounts a user can maintain their own details, but may not alter other users' details.  An administrator can alter all details,
 as well as reset a users' password.
 
 If a user is disabled, then they may not log in.  This is useful for temporarily barring access to users without 
@@ -265,4 +274,3 @@ From the application class it is possible to navigate up to the parent package:
 ... or indeed down into any individual class member, eg action:
 
 ![](https://raw.github.com/isisaddons/isis-module-security/master/images/420-app-action.png)
-
