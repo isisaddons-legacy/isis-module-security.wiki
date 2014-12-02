@@ -7,6 +7,4 @@ You'll find most of the information you need on the main [README](https://github
 * [API and implementation](https://github.com/isisaddons/isis-module-security#api-and-implementation)
 * [Defaults role permissions and users](https://github.com/isisaddons/isis-module-security#default-roles-permissions-and-users)
 
-Meanwhile, on this wiki you'll find:
-* a page explaining how to extend the module  to [use a custom implementation of ApplicationUser](./Using-a-custom-implementation-of-ApplicationUser) (or any other entity)
-* a longer [SCREENSHOT TUTORIAL](./Screenshot-Tutorial) here (against Isis 1.7.0)
+But there's also some good information on this wiki; check out the `Pages` menu to the right hand side.
