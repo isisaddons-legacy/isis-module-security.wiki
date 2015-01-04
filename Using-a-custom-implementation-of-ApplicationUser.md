@@ -51,7 +51,7 @@ First, we have the `Organization` entity:
         public void setName(String name) { ... }
 
         // 1:m bidir collection of OrganizationUser, hidden
-        Persistent(mappedBy="organization")
+        @Persistent(mappedBy="organization")
         private SortedSet<OrganizationUser> users;
 
         @Hidden
