@@ -3,6 +3,8 @@ The following screenshots show an example app's usage of the module, which inclu
 provided by the module itself.  This example app's [domain](https://github.com/isisaddons/isis-module-security/tree/master/fixture/src/main/java/org/isisaddons/module/security/fixture/dom) 
 also has its own very simple `ExampleEntity` entity and corresponding repository.
 
+> The screenshots are a bit of a nasty mix of 1.7.0 and 1.8.0-SNAPSHOT; haven't got around to updating them all...
+
 #### Application Menus ####
 
 The security module provides a number of menus: _Users_, _Roles_, _Features_, _Permissions_ and _User Tenancies_.
