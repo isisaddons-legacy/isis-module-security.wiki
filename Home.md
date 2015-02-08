@@ -2,7 +2,7 @@ This module, for [Apache Isis](http://isis.apache.org) is for administering user
 
 You'll find most of the information you need on the main [README](https://github.com/isisaddons/isis-module-security/):
 * [domain model](https://github.com/isisaddons/isis-module-security#domain-model)
-* [screenshots](https://github.com/isisaddons/isis-module-security#screenshots) (Isis 1.7.0)
+* [screenshots](https://github.com/isisaddons/isis-module-security#screenshots)
 * [how to configure/use](https://github.com/isisaddons/isis-module-security#how-to-configureuse)
 * [API and implementation](https://github.com/isisaddons/isis-module-security#api-and-implementation)
 * [Defaults role permissions and users](https://github.com/isisaddons/isis-module-security#default-roles-permissions-and-users)
