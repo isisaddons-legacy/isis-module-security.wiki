@@ -3,45 +3,9 @@ As per
 
 In the above thread the requirement was to include a reference to some other application-defined entity, namely an entity called `Organization`.  Basically we want to have somewhere to store the `ApplicationUser`/`Organization` tuple.
 
-There are two approaches:
+The recommended approach is to store the `ApplicationUser`/`Organization` tuple as a separate entity (let's call it `OrganizationUser`) that is 1:1 with the `ApplicationUser`, and then use contributed properties and actions to make it appear as if the `Organization` is an actual property of `ApplicationUser`.
 
-1. store the `ApplicationUser`/`Organization` tuple in a subclass of `ApplicationUser`
-
-2. store the `ApplicationUser`/`Organization` tuple as a separate entity (let's call it `OrganizationUser`) that is 1:1 with the `ApplicationUser`, and then use contributed properties and actions to make it appear as if the `Organization` is an actual property of `ApplicationUser`.
-
-So, in the first, `OrganizationUser` is-a `ApplicationUser`, in the second `ApplicationUser` has-a `OrganizationUser`.
-
-### option 1: using inheritance: 
-
-In this design, `OrganizationUser` is-a `ApplicationUser`:
-
-    public class OrganizationUser extends ApplicationUser {
-        // additional properties, collections and actions
-    }
-
-With this design, just provide an implementation of the `ApplicationUserFactory` domain service which instantiates your custom subclass of `ApplicationUser`:
-
-    import org.isisaddons.module.security.dom.user.ApplicationUserFactory;
-
-    @DomainService
-    public class OrganizationUserFactory implements ApplicationUserFactory {
-        public ApplicationUser newApplicationUser() {
-            return container.newTransientInstance(Organizationser.class);
-        }
-
-        @Inject
-        DomainObjectContainer container;
-    }
-
-This will then be used throughout.
-
-Note that there are similar interfaces for the other entity types, for example `ApplicationRoleFactory` and `ApplicationPermissionFactory`.
-
-### option 2: using contributions: 
-
-In this design, `ApplicationUser` has-a `OrganizationUser`.
-
-First, we have the `Organization` entity:
+We start with an `Organization` entity:
 
     public class Organization {
 
